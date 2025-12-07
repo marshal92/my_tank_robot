@@ -11,7 +11,7 @@
     </xacro:if>
     
     <link name="${side}_caster_wheel_link">
-      <visual>
+     <!--   <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry>
           <sphere radius="${caster_wheel_radius}" />
@@ -19,7 +19,7 @@
         <material name="black">
             <color rgba="0.0 0.0 0.0 1.0"/>
         </material>
-      </visual>
+      </visual> -->
 
       <collision>
         <origin xyz="0 0 0" rpy="0 0 0"/>

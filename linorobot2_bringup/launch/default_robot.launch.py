@@ -55,23 +55,23 @@ def generate_launch_description():
             description='micro-ROS udp/tcp port number'
         ),
 
-        Node(
-            condition=IfCondition(EqualsSubstitution(LaunchConfiguration('micro_ros_transport'), 'serial')),
-            package='micro_ros_agent',
-            executable='micro_ros_agent',
-            name='micro_ros_agent',
-            output='screen',
-            arguments=['serial', '--dev', LaunchConfiguration("base_serial_port"), '--baudrate', LaunchConfiguration("micro_ros_baudrate")],
-        ),
+#        Node(
+#            condition=IfCondition(EqualsSubstitution(LaunchConfiguration('micro_ros_transport'), 'serial')),
+#            package='micro_ros_agent',
+#            executable='micro_ros_agent',
+#            name='micro_ros_agent',
+#            output='screen',
+#            arguments=['serial', '--dev', LaunchConfiguration("base_serial_port"), '--baudrate', LaunchConfiguration("micro_ros_baudrate")],
+#        ),
 
-        Node(
-            condition=IfCondition(EqualsSubstitution(LaunchConfiguration('micro_ros_transport'), 'udp4')),
-            package='micro_ros_agent',
-            executable='micro_ros_agent',
-            name='micro_ros_agent',
-            output='screen',
-            arguments=[LaunchConfiguration('micro_ros_transport'), '--port', LaunchConfiguration('micro_ros_port')],
-        ),
+#       Node(
+#           condition=IfCondition(EqualsSubstitution(LaunchConfiguration('micro_ros_transport'), 'udp4')),
+#           package='micro_ros_agent',
+#           executable='micro_ros_agent',
+#           name='micro_ros_agent',
+#           output='screen',
+#           arguments=[LaunchConfiguration('micro_ros_transport'), '--port', LaunchConfiguration('micro_ros_port')],
+#        ),
     
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(description_launch_path)

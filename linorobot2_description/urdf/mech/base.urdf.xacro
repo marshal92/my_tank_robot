@@ -5,17 +5,17 @@
     
     <link name="base_link">
       <visual>
-        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <origin xyz="0 0 -0.08" rpy="0 0 0"/>
         <geometry>
           <xacro:if value="${mesh_file == ''}">
             <box size="${length} ${width} ${height}"/>
           </xacro:if>
           <xacro:unless value="${mesh_file == ''}">
-            <mesh filename="${mesh_file}" scale="1 1 1"/>
+            <mesh filename="${mesh_file}" scale="0.001 0.001 0.001"/>
           </xacro:unless>
         </geometry>
-        <material name="yellow">
-          <color rgba="0.8784 0.6627 0.6627 1.0"/>
+        <material name="grey">
+          <color rgba="0.6 0.6 0.6 1.0"/>
         </material>
       </visual>
       
@@ -38,9 +38,9 @@
     <gazebo reference="base_link">  
       <visual>  
         <material>
-          <ambient>0.8392 0.6314 0.0 1.0</ambient>  
-          <diffuse>0.8392 0.6314 0.0 1.0</diffuse>  
-          <specular>0.99 0.99 0.99 1.0</specular>  
+          <ambient>0.05 0.1 0.7 1.0</ambient>  
+          <diffuse>0.1 0.2 0.8 1.0</diffuse>  
+          <specular>0.8 0.8 0.8 1.0</specular>  
           <emissive>0.0 0.0 0.0 0.0</emissive>  
         </material>
       </visual> 
