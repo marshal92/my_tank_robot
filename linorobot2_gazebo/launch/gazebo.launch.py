@@ -32,7 +32,7 @@ def generate_launch_description():
     )
 
     ekf_config_path = PathJoinSubstitution(
-        [FindPackageShare("linorobot2_base"), "config", "ekf.yaml"]
+        [FindPackageShare("linorobot2_base"), "config", "ekf_sim.yaml"]
     )
 
     robot_base = os.getenv('LINOROBOT2_BASE')
@@ -149,11 +149,11 @@ def generate_launch_description():
             ]
         ),
 
-        Node(
-            package='linorobot2_gazebo',
-            executable='command_timeout',
-            name='command_timeout'
-        ),
+#        Node(
+#            package='linorobot2_gazebo',
+#            executable='command_timeout',
+#            name='command_timeout'
+#        ),
 
         Node(
             package='robot_localization',

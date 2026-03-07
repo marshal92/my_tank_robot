@@ -89,7 +89,7 @@ def generate_launch_description():
 
         DeclareLaunchArgument(
             name='madgwick',
-            default_value='true',
+            default_value='false',
             description='Use madgwick to fuse imu and magnetometer'
         ),
 
@@ -112,7 +112,10 @@ def generate_launch_description():
             name='madgwick_filter_node',
             output='screen',
             parameters=[
-                {'orientation_stddev' : LaunchConfiguration('orientation_stddev')}
+                {'orientation_stddev' : LaunchConfiguration('orientation_stddev')},
+                {'use_mag': False},        
+                {'publish_tf': False},     
+                {'world_frame': 'enu'}     
             ]
         ),
 

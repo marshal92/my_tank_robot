@@ -32,7 +32,10 @@
       </inertial>
     </link>
     <gazebo reference="${side}_wheel_link">  
-      <visual>  
+      <mu1>2.0</mu1> <mu2>2.0</mu2> <kp>10000000.0</kp> <kd>1.0</kd>        
+      <minDepth>0.001</minDepth>
+      <maxVel>0.1</maxVel>
+            <visual>  
         <material>
           <ambient>0.1764 0.4588 0.8509 1.0</ambient>  
           <diffuse>0.1764 0.4588 0.8509 1.0</diffuse>  
