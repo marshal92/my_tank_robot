@@ -21,8 +21,7 @@ from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 from launch_ros.actions import ComposableNodeContainer
 from launch_ros.descriptions import ComposableNode
-from launch.conditions import IfCondition
-
+from launch.conditions import IfCondition, UnlessCondition
 
 def generate_launch_description():
     use_sim_time = True
@@ -60,6 +59,8 @@ def generate_launch_description():
             default_value=urdf_path,
             description='URDF path'
         ),
+        
+        DeclareLaunchArgument('use_3d_lidar', default_value='false'),
 
         DeclareLaunchArgument(
             name='odom_topic', 
@@ -135,7 +136,7 @@ def generate_launch_description():
                 "/odom/unfiltered@nav_msgs/msg/Odometry[gz.msgs.Odometry",
                 "/imu/data@sensor_msgs/msg/Imu[gz.msgs.IMU",
                 "/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model",
-                "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
+               #"/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
                 "/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
                 "/camera/image@sensor_msgs/msg/Image[gz.msgs.Image",
                 "/camera/depth_image@sensor_msgs/msg/Image[gz.msgs.Image",
@@ -149,6 +150,14 @@ def generate_launch_description():
             ]
         ),
 
+        # УЗЕЛ МОСТА ДЛЯ 2D-СКАНИРОВАНИЯ (Отключается при 3D-навигации)
+        Node(
+            condition=UnlessCondition(LaunchConfiguration('use_3d_lidar')),
+            package="ros_gz_bridge",
+            executable="parameter_bridge",
+            arguments=["/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan"],
+            output='screen'
+        ),
 #        Node(
 #            package='linorobot2_gazebo',
 #            executable='command_timeout',

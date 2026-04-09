@@ -10,11 +10,12 @@
         <xacro:if value="${god_mode}">
            <odom_topic>odom_trash</odom_topic> <tf_topic>tf_trash</tf_topic>     </xacro:if>
         <xacro:unless value="${god_mode}">
-           <odom_topic>odom/unfiltered</odom_topic> </xacro:unless>
+            <tf_topic>tf_trash</tf_topic>
+            <odom_topic>odom/unfiltered</odom_topic> </xacro:unless>
 
         <left_joint>left_wheel_joint</left_joint>
         <right_joint>right_wheel_joint</right_joint>
-        <wheel_separation>${wheel_separation * 0.92}</wheel_separation>
+        <wheel_separation>${wheel_separation * 1.15}</wheel_separation>
         <wheel_radius>${wheel_radius}</wheel_radius>
         <odom_publish_frequency>50</odom_publish_frequency>
         
